@@ -1,0 +1,114 @@
+@use "../global/mixins" as *;
+
+.hero {
+  --row-gap: 80px;
+
+  position: relative;
+  width: 100%;
+  min-height: 850px;
+
+  font-size: 20px;
+  color: var(--color-txt-inverted-primary);
+
+  background-color: var(--color-bg-inverted-primary);
+
+  @include vp-1023 {
+    --row-gap: 60px;
+  }
+
+  @include vp-575 {
+    --row-gap: 40px;
+
+    min-height: unset;
+  }
+
+  &__cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 75% center;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 3;
+    padding-block-start: var(--header-height);
+  }
+
+  &__content-inner {
+    max-width: 700px;
+    padding-block: 23px;
+  }
+
+  &__title {
+    margin-block: var(--row-gap);
+
+    font-weight: 700;
+    font-size: 48px;
+    text-transform: uppercase;
+
+    strong {
+      color: var(--color-accent-primary);
+    }
+
+    @include vp-575 {
+      font-size: 40px;
+    }
+  }
+
+  &__list-wrapper {
+    margin-block: var(--row-gap);
+  }
+
+  &__list-title {
+    margin: 0;
+    margin-block-end: 10px;
+
+    font-weight: 700;
+    font-size: 20px;
+
+    &:not(:last-child) {
+      margin-block-end: 10px;
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__list-item {
+    &::before {
+      display: inline-block;
+      content: "-";
+      padding-inline: 10px;
+    }
+
+    &:not(:last-child) {
+      margin-block-end: 5px;
+    }
+  }
+
+  &__action-btns {
+    display: flex;
+    gap: 20px 30px;
+    flex-wrap: wrap;
+    margin-block: var(--row-gap);
+  }
+
+  &__action-btn {
+    display: flex;
+    margin-block: var(--row-gap);
+  }
+
+  &__action-btns &__action-btn {
+    margin-block: 0;
+  }
+}

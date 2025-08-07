@@ -1,0 +1,205 @@
+@use "../global/variables" as *;
+@use "../global/mixins" as *;
+
+.nav {
+  &__menu-toggle {
+    display: none;
+
+    @include vp-1023 {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 40px;
+      height: 40px;
+      padding: 11px 9px;
+
+      color: var(--color-blue-600);
+
+      background-color: var(--color-blue-500);
+      border: 2px solid var(--color-blue-500);
+      border-radius: 50%;
+
+      cursor: pointer;
+      transition: border-color $transition;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-blue-600);
+    }
+  }
+
+  &__menu-toggle-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+
+    background-color: currentcolor;
+    transition: opacity $transition, transform $transition;
+
+    &--center {
+      transform-origin: right center;
+    }
+
+    .is-opened &--top {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .is-opened &--center {
+      opacity: 0;
+    }
+
+    .is-opened &--bottom {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+
+  &__menu-toggle:hover &__menu-toggle-line--center,
+  &__menu-toggle:focus-visible &__menu-toggle-line--center {
+    transform: scaleX(0.8);
+  }
+
+  &__overlay {
+    display: none;
+
+    @include vp-1023 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -2;
+      display: block;
+      width: 100%;
+      height: 100dvh;
+
+      background-color: var(--color-black-700-70);
+
+      visibility: hidden;
+      opacity: 0;
+
+      transition: visibility $transition, opacity $transition;
+
+      .is-opened & {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 50px 80px;
+
+    @include vp-1023 {
+      position: fixed;
+      left: 0;
+      bottom: 100%;
+      z-index: -1;
+
+      display: block;
+      width: 100%;
+      margin-top: var(--header-height);
+      padding-block-start: var(--header-height);
+
+      background-color: var(--color-black-600-90);
+
+      visibility: hidden;
+      opacity: 0;
+
+      transition: transform $transition, visibility $transition,
+        opacity $transition;
+
+      .is-opened & {
+        transform: translateY(100%);
+        visibility: visible;
+        opacity: 1;
+
+        &::before {
+          content: "";
+          display: block;
+          width: 100%;
+          max-width: 200px;
+          height: 2px;
+          margin-inline: auto;
+          background-color: var(--color-white-400);
+        }
+      }
+    }
+  }
+
+  &__inner {
+    @include vp-1023 {
+      max-height: calc(100dvh - var(--header-height));
+      padding-block: 20px 40px;
+      padding-inline: var(--container-padding-inline);
+
+      overflow-y: auto;
+
+      // stylelint-disable-next-line at-rule-no-vendor-prefix
+      @-moz-document url-prefix() {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-accent-secondary) var(--color-gray-700);
+      }
+
+      &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--color-gray-700);
+        border-radius: 3px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--color-accent-secondary);
+        border-radius: 3px;
+      }
+
+      &::-webkit-scrollbar-button {
+        display: none;
+        height: 0;
+        width: 0;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: 5px 60px;
+    flex-wrap: wrap;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    @include vp-1023 {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding-block: 5px;
+
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+
+    &.is-active {
+      color: var(--color-accent-secondary);
+    }
+
+    @include vp-1023 {
+      width: fit-content;
+      margin-inline: auto;
+      padding: 5px 10px;
+
+      font-size: 16px;
+    }
+  }
+}

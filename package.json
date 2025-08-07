@@ -1,0 +1,42 @@
+{
+  "name": "test-employcity",
+  "type": "module",
+  "browserslist": [
+    "last 6 versions",
+    "Firefox ESR",
+    "Safari >= 15",
+    "ios_saf >= 15",
+    "Android >= 12",
+    "> 0.25%",
+    "not dead",
+    "not IE 11",
+    "not op_mini all"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run lint && vite build",
+    "preview": "vite preview",
+    "lint:eslint": "eslint ./src/scripts/**/*.js",
+    "lint:stylelint": "stylelint ./src/styles/**/*.scss",
+    "lint": "npm run lint:eslint && npm run lint:stylelint"
+  },
+  "devDependencies": {
+    "@csstools/normalize.css": "github:csstools/normalize.css",
+    "@eslint/js": "^9.32.0",
+    "eslint": "^9.32.0",
+    "postcss": "^8.5.6",
+    "postcss-combine-media-query": "^2.0.0",
+    "postcss-preset-env": "^10.2.4",
+    "postcss-pxtorem": "^6.1.0",
+    "postcss-sort-media-queries": "^5.2.0",
+    "prettier": "^3.6.2",
+    "pristinejs": "^1.1.0",
+    "sass": "^1.90.0",
+    "scroll-lock": "^2.1.5",
+    "slim-select": "^2.12.1",
+    "stylelint": "^16.23.1",
+    "stylelint-config-standard-scss": "^15.0.1",
+    "vite": "^7.1.0",
+    "vite-plugin-svg-icons": "^2.0.1"
+  }
+}

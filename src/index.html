@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Employcity</title>
+    <link rel="stylesheet" href="/styles/styles.scss" />
+    <script type="module" src="/scripts/main.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__wrapper">
+        <div class="container">
+          <div class="header__inner">
+            <a class="header__logo logo" href="index.html">
+              <img
+                class="logo__img"
+                src="/images/logo.svg"
+                width="245"
+                height="20"
+                alt="Логотип проекта"
+              />
+            </a>
+
+            <nav class="header__nav nav">
+              <button class="nav__menu-toggle" aria-label="Переключатель меню">
+                <span
+                  class="nav__menu-toggle-line nav__menu-toggle-line--top"
+                ></span>
+                <span
+                  class="nav__menu-toggle-line nav__menu-toggle-line--center"
+                ></span>
+                <span
+                  class="nav__menu-toggle-line nav__menu-toggle-line--bottom"
+                ></span>
+              </button>
+              <div class="nav__overlay"></div>
+              <div class="nav__wrapper">
+                <div class="nav__inner">
+                  <ul class="nav__list">
+                    <li class="nav__list-item">
+                      <span class="nav__link is-active">Бизнес</span>
+                    </li>
+                    <li class="nav__list-item">
+                      <a class="nav__link" href="#">О нас</a>
+                    </li>
+                    <li class="nav__list-item">
+                      <a class="nav__link" href="#">Цены</a>
+                    </li>
+                    <li class="nav__list-item">
+                      <a class="nav__link" href="#ordering">Оформить заказ</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero__cover">
+          <img
+            class="hero__cover img"
+            src="/images/hero-cover.jpg"
+            width="1920"
+            height="850"
+            alt=""
+          />
+        </div>
+        <div class="hero__content">
+          <div class="container">
+            <div class="hero__content-inner">
+              <h1 class="hero__title">
+                <strong>Lorem ipsum</strong> dolor sit amet consectetur
+                <strong>adipiscing</strong>
+              </h1>
+              <div class="hero__list-wrapper">
+                <h2 class="hero__list-title">
+                  At vero eos et accusamus et iusto odio dignissimos ducimus!
+                </h2>
+                <ul class="hero__list">
+                  <li class="hero__list-item">Totam rem aperiam eaque ipsa</li>
+                  <li class="hero__list-item">
+                    Sit voluptatem accusantium doloremque laudantium
+                  </li>
+                  <li class="hero__list-item">
+                    Sed ut perspiciatis, unde omnis iste natus error
+                  </li>
+                </ul>
+              </div>
+              <div class="hero__action-btns">
+                <a class="hero__action-btn btn" href="#ordering">Заказать</a>
+                <a class="hero__action-btn btn btn--light" href="#"
+                  >подробнее</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ordering" id="ordering">
+        <div class="container">
+          <div class="ordering__header">
+            <h2 class="ordering__title">Оформление <strong>заказа</strong></h2>
+            <p class="ordering__desc">
+              Перед заполнением формы ознакомьтесь с нашей схемой работы!
+            </p>
+          </div>
+
+          <ul class="ordering__step-list">
+            <li class="ordering__step-item">
+              <div class="ordering__step-icon">
+                <svg class="ordering__step-icon-img" width="55" height="55">
+                  <use href="#icon-search"></use>
+                </svg>
+              </div>
+              <p class="ordering__step-desc">Lorem ipsum dolor sit amet</p>
+            </li>
+            <li class="ordering__step-item">
+              <div class="ordering__step-icon">
+                <svg class="ordering__step-icon-img" width="55" height="55">
+                  <use href="#icon-percent"></use>
+                </svg>
+              </div>
+              <p class="ordering__step-desc">Сonsecteturadipiscing elit</p>
+            </li>
+            <li class="ordering__step-item">
+              <div class="ordering__step-icon">
+                <svg class="ordering__step-icon-img" width="55" height="55">
+                  <use href="#icon-file"></use>
+                </svg>
+              </div>
+              <p class="ordering__step-desc">Sed do eiusmod tempor</p>
+            </li>
+            <li class="ordering__step-item">
+              <div class="ordering__step-icon">
+                <svg class="ordering__step-icon-img" width="55" height="55">
+                  <use href="#icon-message"></use>
+                </svg>
+              </div>
+              <p class="ordering__step-desc">Esse cillum dolore eu fugiat</p>
+            </li>
+            <li class="ordering__step-item">
+              <div class="ordering__step-icon">
+                <svg class="ordering__step-icon-img" width="55" height="55">
+                  <use href="#icon-money"></use>
+                </svg>
+              </div>
+              <p class="ordering__step-desc">
+                Excepteur sint occaecat cupidatat non proident
+              </p>
+            </li>
+          </ul>
+
+          <form
+            class="ordering__form"
+            action=""
+            method="POST"
+            enctype="multipart/form-data"
+            data-need-validation
+          >
+            <label class="ordering__form-element form-element">
+              <span class="visually-hidden">Тип системы</span>
+              <select
+                class="form-element__select custom-select"
+                name="ordering-system-type"
+                required
+                data-pristine-required-message="Пожалуйста, выберите тип системы"
+              >
+                <option value="" disabled selected hidden>
+                  Выберите тип системы
+                </option>
+                <option value="nipple-system">Система Нипрель</option>
+                <option value="brazilian-system">Бразильская Система</option>
+                <option value="chaos-protocol">Протокол Хаоса</option>
+                <option value="funky-mode">Весёлый Режим</option>
+                <option value="glitch-variant">Глитч Вариант</option>
+                <option value="randomizer">Рандомайзер</option>
+                <option value="zebra-configuration">
+                  Зебровая Конфигурация
+                </option>
+                <option value="loose-cannon">Свободный Патрон</option>
+              </select>
+            </label>
+            <label class="ordering__form-element form-element">
+              <span class="visually-hidden">E-mail</span>
+              <input
+                class="form-element__input"
+                type="email"
+                name="ordering-customer-email"
+                placeholder="Ваш e-mail"
+                required
+                data-pristine-required-message="Пожалуйста, введите емейл"
+                data-pristine-email-message="Пожалуйста, введите существующий емейл"
+              />
+            </label>
+            <label class="ordering__form-element form-element">
+              <span class="visually-hidden">Имя</span>
+              <input
+                class="form-element__input"
+                type="text"
+                name="ordering-customer-name"
+                placeholder="Ваше имя"
+              />
+            </label>
+            <div
+              class="ordering__form-element ordering__form-element--size-x2 form-element"
+            >
+              <div class="form-element__header">
+                <label class="form-element__label" for="ordering-range-value"
+                  >Sed ut perspiciatis, unde omnis iste natus</label
+                >
+                <div class="form-element__value">
+                  <output data-value>75</output> %
+                </div>
+              </div>
+              <input
+                class="form-element__range"
+                type="range"
+                name="ordering-range-value"
+                id="ordering-range-value"
+                min="0"
+                max="100"
+                value="75"
+              />
+            </div>
+            <label class="ordering__form-element form-element">
+              <span class="form-element__file-label">
+                <svg
+                  class="form-element__file-label-icon"
+                  width="18"
+                  height="20"
+                >
+                  <use href="#icon-file-simple"></use>
+                </svg>
+                <span class="form-element__file-label-text"
+                  >Прикрепить файл</span
+                >
+              </span>
+              <input
+                class="visually-hidden"
+                type="file"
+                name="ordering-customer-file"
+                placeholder="Прикрепить файл"
+              />
+            </label>
+            <button
+              class="ordering__form-submit-btn btn btn--wide"
+              type="submit"
+            >
+              Отправить
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__wrapper">
+          <p class="footer__copyright">
+            © 2018 «LoremIpsum.net» Все права защищены.
+          </p>
+          <ul class="footer__payment-systems">
+            <li class="footer__payment-system">
+              <svg class="footer__payment-system-icon" width="20" height="20">
+                <use href="#icon-qiwi-wallet"></use>
+              </svg>
+              <span>Qiwi wallet</span>
+            </li>
+            <li class="footer__payment-system">
+              <svg class="footer__payment-system-icon" width="20" height="20">
+                <use href="#icon-yandex-money"></use>
+              </svg>
+              <span>Yandex Money</span>
+            </li>
+            <li class="footer__payment-system">
+              <svg class="footer__payment-system-icon" width="20" height="20">
+                <use href="#icon-web-money"></use>
+              </svg>
+              <span>Web Money</span>
+            </li>
+          </ul>
+          <ul class="footer__contacts">
+            <li class="footer__contact">
+              <a class="footer__contact-link" href="mailto:info@ipsum228.com">
+                <svg class="footer__contact-icon" width="20" height="20">
+                  <use href="#icon-message"></use>
+                </svg>
+                <span>info@ipsum228.com</span>
+              </a>
+            </li>
+            <li class="footer__contact">
+              <a
+                class="footer__contact-link"
+                href="https://vk.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="footer__contact-icon" width="20" height="20">
+                  <use href="#icon-vk"></use>
+                </svg>
+                <span>Мы вконтакте</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+@use "../global/variables" as *;
+
+.container {
+  inline-size: 100%;
+  max-inline-size: $vp-1240;
+  margin-inline: auto;
+  padding-inline: var(--container-padding-inline);
+}

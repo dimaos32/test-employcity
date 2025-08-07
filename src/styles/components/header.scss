@@ -1,0 +1,44 @@
+@use "../global/mixins" as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+
+  &__wrapper {
+    padding-block: 35px;
+
+    background-color: var(--color-black-600-90);
+
+    @include vp-1023 {
+      padding-block: 20px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    column-gap: 80px;
+    align-items: center;
+    justify-content: space-between;
+
+    @include vp-1023 {
+      column-gap: 40px;
+    }
+
+    @include vp-413 {
+      column-gap: 30px;
+    }
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    align-self: flex-start;
+    padding-block: 5px;
+
+    @include vp-1023 {
+      padding-block: 10px;
+    }
+  }
+}

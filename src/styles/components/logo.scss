@@ -1,0 +1,12 @@
+@use "../global/mixins" as *;
+
+.logo {
+  &__img {
+    width: 245px;
+    height: 20px;
+
+    @include vp-413 {
+      width: 200px;
+    }
+  }
+}

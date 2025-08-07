@@ -1,0 +1,112 @@
+@use "../global/mixins" as *;
+
+.footer {
+  padding-block: 30px;
+
+  font-size: 13px;
+
+  background-color: var(--color-gray-700);
+
+  &__wrapper {
+    display: grid;
+    gap: 20px 40px;
+    grid-template-columns: 1fr auto 1fr;
+
+    @include vp-1239 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include vp-767 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+    padding-right: 40px;
+    text-align: right;
+
+    border-right: 1px solid currentcolor;
+
+    @include vp-767 {
+      padding-right: 0;
+
+      text-align: center;
+
+      border-right: unset;
+    }
+  }
+
+  &__payment-systems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+
+    color: var(--color-gray-350);
+    list-style-type: none;
+
+    @include vp-1239 {
+      grid-column: 1 / -1;
+      order: 2;
+    }
+
+    @include vp-767 {
+      order: unset;
+    }
+  }
+
+  &__payment-system {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__payment-system-icon {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 40px;
+    height: 20px;
+
+    color: var(--color-accent-primary);
+  }
+
+  &__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+    margin: 0;
+    padding: 0;
+    padding-left: 40px;
+
+    border-left: 1px solid currentcolor;
+    list-style-type: none;
+
+    @include vp-1239 {
+      padding-left: 0;
+
+      border-left: unset;
+    }
+
+    @include vp-767 {
+      justify-content: center;
+    }
+  }
+
+  &__contact-link {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__contact-icon {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 40px;
+    height: 20px;
+
+    color: var(--color-accent-primary);
+  }
+}
